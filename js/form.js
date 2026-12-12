@@ -13,12 +13,18 @@ const ErrorText = {
   INVALID_COMMENT_LENGTH: `Длина комментария не может составлять больше ${MAX_COMMENT_LENGTH} символов`,
 };
 
+const SubmitButtonText = {
+  IDLE: 'Опубликовать',
+  SENDING: 'Публикую...',
+};
+
 const form = document.querySelector('.img-upload__form');
 const overlay = form.querySelector('.img-upload__overlay');
 const cancelButton = form.querySelector('.img-upload__cancel');
 const fileField = form.querySelector('.img-upload__input');
 const hashtagField = form.querySelector('.text__hashtags');
 const commentField = form.querySelector('.text__description');
+const submitButton = form.querySelector('.img-upload__submit');
 
 const pristine = new Pristine(form, {
   classTo: 'img-upload__field-wrapper',
@@ -29,6 +35,8 @@ const pristine = new Pristine(form, {
 const isTextFieldFocused = () =>
   document.activeElement === hashtagField ||
   document.activeElement === commentField;
+
+const isErrorMessageShown = () => Boolean(document.querySelector('.error'));
 
 const normalizeTags = (tagString) => tagString
   .trim()
@@ -46,26 +54,30 @@ const hasUniqueTags = (value) => {
 
 const hasValidCommentLength = (value) => value.length <= MAX_COMMENT_LENGTH;
 
+const blockSubmitButton = () => {
+  submitButton.disabled = true;
+  submitButton.textContent = SubmitButtonText.SENDING;
+};
+
+const unblockSubmitButton = () => {
+  submitButton.disabled = false;
+  submitButton.textContent = SubmitButtonText.IDLE;
+};
+
 const onDocumentKeydown = (evt) => {
-  if (isEscapeKey(evt) && !isTextFieldFocused()) {
+  if (isEscapeKey(evt) && !isTextFieldFocused() && !isErrorMessageShown()) {
     evt.preventDefault();
     closeModal();
   }
 };
 
-const onCancelButtonClick = () => {
+const onCancelButtonClick = (evt) => {
+  evt.preventDefault();
   closeModal();
 };
 
 const onFileInputChange = () => {
   openModal();
-};
-
-const onFormSubmit = (evt) => {
-  const isValid = pristine.validate();
-  if (!isValid) {
-    evt.preventDefault();
-  }
 };
 
 function openModal() {
@@ -83,6 +95,19 @@ function closeModal() {
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onDocumentKeydown);
 }
+
+const setOnFormSubmit = (callback) => {
+  form.addEventListener('submit', async (evt) => {
+    evt.preventDefault();
+
+    const isValid = pristine.validate();
+    if (isValid) {
+      blockSubmitButton();
+      await callback(new FormData(evt.target));
+      unblockSubmitButton();
+    }
+  });
+};
 
 pristine.addValidator(
   hashtagField,
@@ -116,4 +141,5 @@ pristine.addValidator(
 
 fileField.addEventListener('change', onFileInputChange);
 cancelButton.addEventListener('click', onCancelButtonClick);
-form.addEventListener('submit', onFormSubmit);
+
+export { setOnFormSubmit, closeModal };
