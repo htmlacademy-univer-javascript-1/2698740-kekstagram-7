@@ -41,5 +41,13 @@ const createIdGenerator = () => {
 
 const isEscapeKey = (evt) => evt.key === 'Escape';
 
+const debounce = (callback, timeoutDelay = 500) => {
+  let timeoutId;
+  return (...rest) => {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => callback(...rest), timeoutDelay);
+  };
+};
+
 export { getRandomInteger, getRandomArrayElement, createIdGenerator };
-export { isEscapeKey, showAlert };
+export { isEscapeKey, showAlert, debounce };

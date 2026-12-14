@@ -23,6 +23,8 @@ const createThumbnail = (picture, onThumbnailClick) => {
 };
 
 const renderThumbnails = (pictures, onThumbnailClick) => {
+  picturesContainer.querySelectorAll('.picture').forEach((element) => element.remove());
+
   const fragment = document.createDocumentFragment();
 
   pictures.forEach((picture) => {
