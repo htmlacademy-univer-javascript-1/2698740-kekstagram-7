@@ -21,7 +21,7 @@ const load = (route, errorText, method = Method.GET, body = null) =>
       if (!response.ok) {
         throw new Error();
       }
-      return response.json();
+      return method === Method.GET ? response.json() : response;
     })
     .catch(() => {
       throw new Error(errorText);

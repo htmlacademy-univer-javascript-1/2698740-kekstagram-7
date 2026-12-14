@@ -52,7 +52,7 @@ const renderNextComments = () => {
     commentsLoaderElement.classList.remove('hidden');
   }
 
-  commentCountBlockElement.innerHTML = `${commentsShown} из <span class="comments-count">${currentComments.length}</span> комментариев`;
+  commentCountBlockElement.innerHTML = `<span class="social__comment-shown-count">${commentsShown}</span> из <span class="social__comment-total-count comments-count">${currentComments.length}</span> комментариев`;
 };
 
 const renderPictureDetails = ({ url, likes, description }) => {
