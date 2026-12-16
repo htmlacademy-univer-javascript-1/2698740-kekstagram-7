@@ -1,7 +1,7 @@
 const EFFECTS = [
   {
     name: 'none',
-    style: 'none',
+    style: '',
     min: 0,
     max: 100,
     step: 1,
@@ -97,7 +97,7 @@ const onEffectsChange = (evt) => {
 const onSliderUpdate = () => {
   const sliderValue = sliderElement.noUiSlider.get();
   if (isDefault()) {
-    imageElement.style.filter = DEFAULT_EFFECT.style;
+    imageElement.style.removeProperty('filter');
     effectLevelElement.value = '';
   } else {
     imageElement.style.filter = `${chosenEffect.style}(${sliderValue}${chosenEffect.unit})`;
