@@ -33,6 +33,7 @@ const showMessage = (templateElement, closeButtonClass) => {
   messageElement.addEventListener('click', onOverlayClick);
   document.addEventListener('keydown', onDocumentKeydown);
 
+  messageElement.style.zIndex = '10';
   document.body.append(messageElement);
 };
 
