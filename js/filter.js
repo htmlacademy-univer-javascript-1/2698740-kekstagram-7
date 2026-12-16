@@ -9,6 +9,7 @@ const Filter = {
 const filterElement = document.querySelector('.img-filters');
 let currentFilter = Filter.DEFAULT;
 let pictures = [];
+let onFilterChange = null;
 
 const sortRandomly = () => Math.random() - 0.5;
 
@@ -26,30 +27,34 @@ const getFilteredPictures = () => {
   }
 };
 
-const setOnFilterClick = (callback) => {
-  filterElement.addEventListener('click', (evt) => {
-    if (!evt.target.classList.contains('img-filters__button')) {
-      return;
-    }
+const onFilterClick = (evt) => {
+  const clickedButton = evt.target.closest('.img-filters__button');
+  if (!clickedButton || clickedButton.id === currentFilter) {
+    return;
+  }
 
-    const clickedButton = evt.target;
-    if (clickedButton.id === currentFilter) {
-      return;
-    }
+  const activeButton = filterElement.querySelector('.img-filters__button--active');
+  if (activeButton) {
+    activeButton.classList.remove('img-filters__button--active');
+  }
+  clickedButton.classList.add('img-filters__button--active');
+  currentFilter = clickedButton.id;
 
-    filterElement
-      .querySelector('.img-filters__button--active')
-      .classList.remove('img-filters__button--active');
-    clickedButton.classList.add('img-filters__button--active');
-    currentFilter = clickedButton.id;
-    callback(getFilteredPictures());
-  });
+  if (onFilterChange) {
+    onFilterChange(getFilteredPictures());
+  }
 };
 
 const initFilters = (loadedPictures, callback) => {
   filterElement.classList.remove('img-filters--inactive');
   pictures = [...loadedPictures];
-  setOnFilterClick(callback);
+  onFilterChange = callback;
+
+  if (currentFilter !== Filter.DEFAULT) {
+    onFilterChange(getFilteredPictures());
+  }
 };
 
-export { initFilters, getFilteredPictures };
+filterElement.addEventListener('click', onFilterClick);
+
+export { initFilters };

@@ -3,6 +3,7 @@ import { resetScale } from './scale.js';
 import { resetEffects } from './effect.js';
 
 const FILE_TYPES = ['jpg', 'jpeg', 'png'];
+const DEFAULT_PREVIEW_SRC = 'img/upload-default-image.jpg';
 const MAX_HASHTAG_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
 const VALID_SYMBOLS = /^#[a-zа-яё0-9]{1,19}$/i;
@@ -29,6 +30,8 @@ const submitButton = form.querySelector('.img-upload__submit');
 const photoPreview = form.querySelector('.img-upload__preview img');
 const effectsPreviews = form.querySelectorAll('.effects__preview');
 
+let currentPreviewUrl = null;
+
 const pristine = new Pristine(form, {
   classTo: 'img-upload__field-wrapper',
   errorTextParent: 'img-upload__field-wrapper',
@@ -43,7 +46,22 @@ const isErrorMessageShown = () => Boolean(document.querySelector('.error'));
 
 const isValidType = (file) => {
   const fileName = file.name.toLowerCase();
-  return FILE_TYPES.some((it) => fileName.endsWith(it));
+  return FILE_TYPES.some((it) => fileName.endsWith(`.${it}`));
+};
+
+const revokePreviewUrl = () => {
+  if (currentPreviewUrl) {
+    URL.revokeObjectURL(currentPreviewUrl);
+    currentPreviewUrl = null;
+  }
+};
+
+const resetPreview = () => {
+  revokePreviewUrl();
+  photoPreview.src = DEFAULT_PREVIEW_SRC;
+  effectsPreviews.forEach((preview) => {
+    preview.style.backgroundImage = '';
+  });
 };
 
 const normalizeTags = (tagString) => tagString
@@ -87,12 +105,17 @@ const onCancelButtonClick = (evt) => {
 const onFileInputChange = () => {
   const file = fileField.files[0];
 
-  if (file && isValidType(file)) {
-    photoPreview.src = URL.createObjectURL(file);
-    effectsPreviews.forEach((preview) => {
-      preview.style.backgroundImage = `url('${photoPreview.src}')`;
-    });
+  if (!file || !isValidType(file)) {
+    fileField.value = '';
+    return;
   }
+
+  revokePreviewUrl();
+  currentPreviewUrl = URL.createObjectURL(file);
+  photoPreview.src = currentPreviewUrl;
+  effectsPreviews.forEach((preview) => {
+    preview.style.backgroundImage = `url('${currentPreviewUrl}')`;
+  });
 
   openModal();
 };
@@ -107,6 +130,7 @@ function closeModal() {
   form.reset();
   resetScale();
   resetEffects();
+  resetPreview();
   pristine.reset();
   overlay.classList.add('hidden');
   document.body.classList.remove('modal-open');
