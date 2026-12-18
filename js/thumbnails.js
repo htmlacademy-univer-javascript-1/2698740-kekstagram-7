@@ -1,29 +1,29 @@
-const pictureTemplate = document.querySelector('#picture')
+const pictureTemplateElement = document.querySelector('#picture')
   .content
   .querySelector('.picture');
-const picturesContainer = document.querySelector('.pictures');
+const picturesContainerElement = document.querySelector('.pictures');
 
 const createThumbnail = (picture, onThumbnailClick) => {
   const { url, description, likes, comments } = picture;
-  const thumbnail = pictureTemplate.cloneNode(true);
+  const thumbnailElement = pictureTemplateElement.cloneNode(true);
 
-  const image = thumbnail.querySelector('.picture__img');
-  image.src = url;
-  image.alt = description;
+  const imageElement = thumbnailElement.querySelector('.picture__img');
+  imageElement.src = url;
+  imageElement.alt = description;
 
-  thumbnail.querySelector('.picture__likes').textContent = likes;
-  thumbnail.querySelector('.picture__comments').textContent = comments.length;
+  thumbnailElement.querySelector('.picture__likes').textContent = likes;
+  thumbnailElement.querySelector('.picture__comments').textContent = comments.length;
 
-  thumbnail.addEventListener('click', (evt) => {
+  thumbnailElement.addEventListener('click', (evt) => {
     evt.preventDefault();
     onThumbnailClick(picture);
   });
 
-  return thumbnail;
+  return thumbnailElement;
 };
 
 const renderThumbnails = (pictures, onThumbnailClick) => {
-  picturesContainer.querySelectorAll('.picture').forEach((element) => element.remove());
+  picturesContainerElement.querySelectorAll('.picture').forEach((pictureElement) => pictureElement.remove());
 
   const fragment = document.createDocumentFragment();
 
@@ -31,7 +31,7 @@ const renderThumbnails = (pictures, onThumbnailClick) => {
     fragment.append(createThumbnail(picture, onThumbnailClick));
   });
 
-  picturesContainer.append(fragment);
+  picturesContainerElement.append(fragment);
 };
 
 export { renderThumbnails };

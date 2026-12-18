@@ -22,6 +22,6 @@ getData()
     renderGallery(photos);
     initFilters(photos, debouncedRenderGallery);
   })
-  .catch((err) => {
-    showAlert(err.message);
+  .catch((error) => {
+    showAlert(error.message);
   });
