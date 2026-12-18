@@ -2,6 +2,7 @@ const SCALE_STEP = 25;
 const MIN_SCALE = 25;
 const MAX_SCALE = 100;
 const DEFAULT_SCALE = 100;
+const PERCENT_DIVISOR = 100;
 
 const modalElement = document.querySelector('.img-upload');
 const smallerButtonElement = modalElement.querySelector('.scale__control--smaller');
@@ -10,7 +11,7 @@ const scaleInputElement = modalElement.querySelector('.scale__control--value');
 const imageElement = modalElement.querySelector('.img-upload__preview img');
 
 const scaleImage = (value) => {
-  imageElement.style.transform = `scale(${value / 100})`;
+  imageElement.style.transform = `scale(${value / PERCENT_DIVISOR})`;
   scaleInputElement.value = `${value}%`;
 };
 
@@ -28,7 +29,14 @@ const onBiggerButtonClick = () => {
 
 const resetScale = () => scaleImage(DEFAULT_SCALE);
 
-smallerButtonElement.addEventListener('click', onSmallerButtonClick);
-biggerButtonElement.addEventListener('click', onBiggerButtonClick);
+const initScale = () => {
+  smallerButtonElement.addEventListener('click', onSmallerButtonClick);
+  biggerButtonElement.addEventListener('click', onBiggerButtonClick);
+};
 
-export { resetScale };
+const destroyScale = () => {
+  smallerButtonElement.removeEventListener('click', onSmallerButtonClick);
+  biggerButtonElement.removeEventListener('click', onBiggerButtonClick);
+};
+
+export { initScale, destroyScale, resetScale };

@@ -5,7 +5,7 @@ const AVATAR_HEIGHT = 35;
 const COMMENTS_PER_PORTION = 5;
 
 const bigPictureElement = document.querySelector('.big-picture');
-const bigPictureImgElement = bigPictureElement.querySelector('.big-picture__img img');
+const bigPictureImageElement = bigPictureElement.querySelector('.big-picture__img img');
 const likesCountElement = bigPictureElement.querySelector('.likes-count');
 const socialCommentsElement = bigPictureElement.querySelector('.social__comments');
 const socialCaptionElement = bigPictureElement.querySelector('.social__caption');
@@ -17,22 +17,22 @@ let commentsShown = 0;
 let currentComments = [];
 
 const createCommentElement = ({ avatar, name, message }) => {
-  const commentItem = document.createElement('li');
-  commentItem.classList.add('social__comment');
+  const commentItemElement = document.createElement('li');
+  commentItemElement.classList.add('social__comment');
 
-  const avatarImg = document.createElement('img');
-  avatarImg.classList.add('social__picture');
-  avatarImg.src = avatar;
-  avatarImg.alt = name;
-  avatarImg.width = AVATAR_WIDTH;
-  avatarImg.height = AVATAR_HEIGHT;
+  const avatarImageElement = document.createElement('img');
+  avatarImageElement.classList.add('social__picture');
+  avatarImageElement.src = avatar;
+  avatarImageElement.alt = name;
+  avatarImageElement.width = AVATAR_WIDTH;
+  avatarImageElement.height = AVATAR_HEIGHT;
 
-  const commentText = document.createElement('p');
-  commentText.classList.add('social__text');
-  commentText.textContent = message;
+  const commentTextElement = document.createElement('p');
+  commentTextElement.classList.add('social__text');
+  commentTextElement.textContent = message;
 
-  commentItem.append(avatarImg, commentText);
-  return commentItem;
+  commentItemElement.append(avatarImageElement, commentTextElement);
+  return commentItemElement;
 };
 
 const renderNextComments = () => {
@@ -56,8 +56,8 @@ const renderNextComments = () => {
 };
 
 const renderPictureDetails = ({ url, likes, description }) => {
-  bigPictureImgElement.src = url;
-  bigPictureImgElement.alt = description;
+  bigPictureImageElement.src = url;
+  bigPictureImageElement.alt = description;
   likesCountElement.textContent = likes;
   socialCaptionElement.textContent = description;
 };

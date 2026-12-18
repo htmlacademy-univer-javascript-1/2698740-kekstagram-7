@@ -107,7 +107,20 @@ const onSliderUpdate = () => {
 
 const resetEffects = () => {
   chosenEffect = DEFAULT_EFFECT;
+  imageElement.style.removeProperty('filter');
+  effectLevelElement.value = '';
   updateSlider();
+};
+
+const initEffects = () => {
+  effectsElement.addEventListener('change', onEffectsChange);
+  sliderElement.noUiSlider.off('update');
+  sliderElement.noUiSlider.on('update', onSliderUpdate);
+};
+
+const destroyEffects = () => {
+  effectsElement.removeEventListener('change', onEffectsChange);
+  sliderElement.noUiSlider.off('update');
 };
 
 noUiSlider.create(sliderElement, {
@@ -126,7 +139,4 @@ noUiSlider.create(sliderElement, {
 
 hideSlider();
 
-effectsElement.addEventListener('change', onEffectsChange);
-sliderElement.noUiSlider.on('update', onSliderUpdate);
-
-export { resetEffects };
+export { initEffects, destroyEffects, resetEffects };

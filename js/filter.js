@@ -1,4 +1,5 @@
 const PICTURES_COUNT = 10;
+const RANDOM_SORT_OFFSET = 0.5;
 
 const Filter = {
   DEFAULT: 'filter-default',
@@ -11,7 +12,7 @@ let currentFilter = Filter.DEFAULT;
 let pictures = [];
 let onFilterChange = null;
 
-const sortRandomly = () => Math.random() - 0.5;
+const sortRandomly = () => Math.random() - RANDOM_SORT_OFFSET;
 
 const sortByComments = (pictureA, pictureB) =>
   pictureB.comments.length - pictureA.comments.length;
@@ -28,17 +29,17 @@ const getFilteredPictures = () => {
 };
 
 const onFilterClick = (evt) => {
-  const clickedButton = evt.target.closest('.img-filters__button');
-  if (!clickedButton || clickedButton.id === currentFilter) {
+  const clickedButtonElement = evt.target.closest('.img-filters__button');
+  if (!clickedButtonElement || clickedButtonElement.id === currentFilter) {
     return;
   }
 
-  const activeButton = filterElement.querySelector('.img-filters__button--active');
-  if (activeButton) {
-    activeButton.classList.remove('img-filters__button--active');
+  const activeButtonElement = filterElement.querySelector('.img-filters__button--active');
+  if (activeButtonElement) {
+    activeButtonElement.classList.remove('img-filters__button--active');
   }
-  clickedButton.classList.add('img-filters__button--active');
-  currentFilter = clickedButton.id;
+  clickedButtonElement.classList.add('img-filters__button--active');
+  currentFilter = clickedButtonElement.id;
 
   if (onFilterChange) {
     onFilterChange(getFilteredPictures());
